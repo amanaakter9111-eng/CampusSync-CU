@@ -1,0 +1,191 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "University of Chittagong student profile and daily routine preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the student." },
+        "displayName": { "type": "string", "description": "Student display name." },
+        "department": { "type": "string", "description": "CU academic department." },
+        "batch": { "type": "string", "description": "Academic session or batch." },
+        "hall": { "type": "string", "description": "Residential hall or Non-Resident." },
+        "dailyStudyGoalMinutes": { "type": "integer", "description": "Target daily study minutes." },
+        "shuttleDirection": { "type": "string", "enum": ["TO_CAMPUS", "TO_CITY"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "displayName", "department", "batch", "hall", "dailyStudyGoalMinutes", "shuttleDirection", "createdAt", "updatedAt"]
+    },
+    "RoutineItem": {
+      "title": "RoutineItem",
+      "description": "A class, study block, meal time, campus event, or shuttle trip in a student's daily routine.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string", "enum": ["CLASS", "STUDY", "MEAL", "EVENT", "SHUTTLE"] },
+        "location": { "type": "string" },
+        "dayOfWeek": { "type": "string", "enum": ["DAILY", "SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"] },
+        "startTimeMinutes": { "type": "integer" },
+        "durationMinutes": { "type": "integer" },
+        "completed": { "type": "boolean" },
+        "reminderEnabled": { "type": "boolean" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "category", "location", "dayOfWeek", "startTimeMinutes", "durationMinutes", "completed", "reminderEnabled", "notes", "createdAt", "updatedAt"]
+    },
+    "ExamDeadline": {
+      "title": "ExamDeadline",
+      "description": "Upcoming midterm, final exam, or assignment deadline.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "courseCode": { "type": "string" },
+        "title": { "type": "string" },
+        "examDateMillis": { "type": "integer" },
+        "room": { "type": "string" },
+        "syllabusTopics": { "type": "string" },
+        "progressPercent": { "type": "integer" },
+        "reminderEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "courseCode", "title", "examDateMillis", "room", "syllabusTopics", "progressPercent", "reminderEnabled", "createdAt", "updatedAt"]
+    },
+    "StudyNote": {
+      "title": "StudyNote",
+      "description": "Student study note exportable as PDF.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "courseTag": { "type": "string" },
+        "content": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "courseTag", "content", "createdAt", "updatedAt"]
+    },
+    "StudyLog": {
+      "title": "StudyLog",
+      "description": "Completed study session or quiz attempt log for progress analytics.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "logType": { "type": "string", "enum": ["STUDY_SESSION", "QUIZ_ATTEMPT"] },
+        "subject": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "scorePercent": { "type": "integer" },
+        "dayKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "logType", "subject", "durationMinutes", "scorePercent", "dayKey", "createdAt", "updatedAt"]
+    },
+    "QuizQuestion": {
+      "title": "QuizQuestion",
+      "description": "Custom interactive quiz question created by a student.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "subject": { "type": "string" },
+        "question": { "type": "string" },
+        "optionA": { "type": "string" },
+        "optionB": { "type": "string" },
+        "optionC": { "type": "string" },
+        "optionD": { "type": "string" },
+        "correctIndex": { "type": "integer" },
+        "explanation": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "subject", "question", "optionA", "optionB", "optionC", "optionD", "correctIndex", "explanation", "createdAt", "updatedAt"]
+    },
+    "CommunityPost": {
+      "title": "CommunityPost",
+      "description": "Student community forum post for CU campus announcements, shuttle alerts, and study discussions.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorDept": { "type": "string" },
+        "tag": { "type": "string", "enum": ["SHUTTLE", "ACADEMICS", "EVENTS", "DINING", "GENERAL"] },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["CAMPUS"] },
+        "upvoteCount": { "type": "integer" },
+        "commentCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "authorDept", "tag", "title", "body", "visibility", "upvoteCount", "commentCount", "createdAt", "updatedAt"]
+    },
+    "CommunityComment": {
+      "title": "CommunityComment",
+      "description": "Reply on a CU student community post.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "body": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["CAMPUS"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["postId", "authorId", "authorName", "body", "visibility", "createdAt", "updatedAt"]
+    },
+    "CommunityVote": {
+      "title": "CommunityVote",
+      "description": "Per-user upvote marker for a community post.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "postId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "postId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Student profile and routine settings."
+    },
+    "/users/{userId}/routines/{routineId}": {
+      "schema": { "$ref": "#/entities/RoutineItem" },
+      "description": "Daily routine schedule items owned by the student."
+    },
+    "/users/{userId}/exams/{examId}": {
+      "schema": { "$ref": "#/entities/ExamDeadline" },
+      "description": "Upcoming exam deadlines owned by the student."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/StudyNote" },
+      "description": "Study notes owned by the student."
+    },
+    "/users/{userId}/study_logs/{logId}": {
+      "schema": { "$ref": "#/entities/StudyLog" },
+      "description": "Study session and quiz analytics logs owned by the student."
+    },
+    "/users/{userId}/quiz_questions/{questionId}": {
+      "schema": { "$ref": "#/entities/QuizQuestion" },
+      "description": "Custom quiz questions owned by the student."
+    },
+    "/community_posts/{postId}": {
+      "schema": { "$ref": "#/entities/CommunityPost" },
+      "description": "CU student community forum posts."
+    },
+    "/community_posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/CommunityComment" },
+      "description": "Replies under a community forum post."
+    },
+    "/community_posts/{postId}/votes/{voteUid}": {
+      "schema": { "$ref": "#/entities/CommunityVote" },
+      "description": "Upvote marker per authenticated student."
+    }
+  }
+}

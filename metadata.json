@@ -1,0 +1,6 @@
+{
+  "name": "CU Routine",
+  "description": "Daily routine, shuttle train & bus schedule, study planner, quizzes, PDF notes, and campus community for University of Chittagong students.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
